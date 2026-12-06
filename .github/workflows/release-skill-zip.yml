@@ -1,0 +1,50 @@
+name: Release skill ZIP
+
+# Runs after every merge to main. If plugin.json has a version that has no tag yet,
+# it creates the tag, a GitHub release and the brick-scale-5x.zip that claude.ai users upload.
+# Can also be started by hand (Actions -> Release skill ZIP -> Run workflow).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "plugins/**"
+      - ".claude-plugin/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Read version
+        id: v
+        run: |
+          VERSION=$(python3 -c "import json;print(json.load(open('plugins/brick-scale/.claude-plugin/plugin.json'))['version'])")
+          echo "tag=v$VERSION" >> "$GITHUB_OUTPUT"
+          if git rev-parse "v$VERSION" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Tag v$VERSION already exists - no release (bump the version in plugin.json to release)."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build upload ZIP (skill folder at the top level)
+        if: steps.v.outputs.exists == 'false'
+        run: |
+          cd plugins/brick-scale/skills
+          zip -r "$GITHUB_WORKSPACE/brick-scale-5x.zip" brick-scale-5x -x '*.DS_Store' -x '*__pycache__*'
+
+      - name: Create tag and release
+        if: steps.v.outputs.exists == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ steps.v.outputs.tag }}" brick-scale-5x.zip \
+            --target "$GITHUB_SHA" --generate-notes --title "${{ steps.v.outputs.tag }}"

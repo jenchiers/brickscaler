@@ -1,0 +1,14 @@
+{
+  "name": "brickscaler",
+  "description": "Rebuild brick-part meshes at exactly 5x as smooth, print-tested solids in Autodesk Fusion",
+  "owner": {
+    "name": "jenchiers"
+  },
+  "plugins": [
+    {
+      "name": "brick-scale",
+      "source": "./plugins/brick-scale",
+      "description": "Skill brick-scale-5x: mesh to 5x solid with tested fits, verification, STEP export and print settings"
+    }
+  ]
+}

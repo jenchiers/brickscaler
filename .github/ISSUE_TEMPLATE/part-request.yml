@@ -1,0 +1,28 @@
+name: Part request / question
+description: Ask for a part to be added, or report a part the skill rebuilt wrongly
+title: "[part] <part ID> – <short description>"
+labels: ["part-request"]
+body:
+  - type: input
+    id: part
+    attributes:
+      label: Part ID
+      placeholder: "32140"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type of request
+      options:
+        - Please add / test this part
+        - The rebuilt geometry is wrong (missing or extra feature)
+        - New connection type (studs, gears, ball joints, …)
+        - Question
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What did the skill report, what looks wrong, screenshots of mesh vs solid. Do not attach mesh or model files.

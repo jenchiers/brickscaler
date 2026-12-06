@@ -1,0 +1,8 @@
+{
+  "name": "brick-scale",
+  "version": "1.0.0",
+  "description": "Rebuild brick-part meshes at exactly 5x as smooth, print-tested solids in Autodesk Fusion",
+  "author": {
+    "name": "jenchiers"
+  }
+}

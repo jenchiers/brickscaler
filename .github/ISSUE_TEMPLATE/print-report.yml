@@ -1,0 +1,50 @@
+name: Print report
+description: Report how a part printed and fitted, so the registry and fit tables can grow
+title: "[print] <part ID> – <short result>"
+labels: ["print-report"]
+body:
+  - type: input
+    id: part
+    attributes:
+      label: Part ID
+      placeholder: "60483"
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Overall result
+      options:
+        - Fits well
+        - Too loose
+        - Too tight
+        - Did not fit at all
+        - Print failed
+    validations:
+      required: true
+  - type: input
+    id: setup
+    attributes:
+      label: Setup (material, nozzle, printer, profile)
+      placeholder: "PETG, 0.4, Bambu Lab, profile M1"
+    validations:
+      required: true
+  - type: textarea
+    id: record
+    attributes:
+      label: PART RECORD block from the skill
+      render: text
+  - type: textarea
+    id: fit
+    attributes:
+      label: Fit details
+      description: Per connection, every insertion angle and both ends; coupon notch number if you printed variants
+  - type: textarea
+    id: defects
+    attributes:
+      label: Print defects and settings that differed from the report
+  - type: textarea
+    id: photos
+    attributes:
+      label: Photos
+      description: Drag images here

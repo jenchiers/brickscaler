@@ -1,0 +1,11 @@
+# never commit meshes or exported models
+*.obj
+*.stl
+*.step
+*.stp
+*.3mf
+*.f3d
+*.f3z
+*.gcode
+*.zip
+.DS_Store
