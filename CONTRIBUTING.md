@@ -33,4 +33,4 @@ After the merge the release workflow publishes `v<version>` with a new `brick-sc
 - **No personal data** in any file.
 
 ## Let Claude help
-With the skill installed: *"Turn this part record into a parts file and SKILL.md row for the brickscaler repository"* – or, with GitHub access, *"open a pull request for it"*.
+With the skill installed, say *"32073 is done"* once the part is printed and fits. With GitHub access Claude opens the pull request (it asks first if you can't push to this repository); otherwise it gives you the parts file and SKILL.md row.
