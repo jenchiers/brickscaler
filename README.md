@@ -158,18 +158,40 @@ curl -s -X POST http://127.0.0.1:27182/mcp \
 
 ## Setup step 4 – Install the skill
 
-### claude.ai and the Claude desktop app
+**Recommended: Claude Code**, in the Claude desktop app (Code tab) or in a terminal. It runs on the same computer as Fusion, installs the skill straight from this repository, and can open a pull request when a part is done.
+
+| | Claude Code | Chat (ZIP upload) |
+|---|---|---|
+| Install | from this repository | download and upload a ZIP |
+| Update | update the plugin | upload the new ZIP |
+| Finished part → this repository | Claude opens the pull request | without GitHub access, you get the files to upload yourself |
+
+### Claude Code (recommended)
+
+**Desktop app (Code tab)** – the `/plugin` screen isn't available there, so ask Claude in a local session:
+- Install: *"Add the plugin marketplace jenchiers/brickscaler and install brick-scale@brickscaler."*
+- Update: *"Update the brick-scale plugin."*
+
+**Terminal** – install:
+```
+claude plugin marketplace add jenchiers/brickscaler
+claude plugin install brick-scale@brickscaler
+```
+Update:
+```
+claude plugin marketplace update brickscaler
+claude plugin update brick-scale@brickscaler
+```
+
+Then start a new session and type `/brick-scale:brick-scale-5x` followed by the part ID, e.g. `/brick-scale:brick-scale-5x 32073`.
+
+**For pull requests (optional):** install the [GitHub CLI](https://cli.github.com) and sign in once with `gh auth login`. See [Contributing](#contributing).
+
+### claude.ai and the Claude desktop app (chat)
 1. Enable code execution: **Settings → Capabilities → Code execution and file creation** (Team/Enterprise: an owner enables skills for the organization).
 2. Download **`brick-scale-5x.zip`** from the latest [release](../../releases). (Building it yourself: zip the folder `plugins/brick-scale/skills/brick-scale-5x` so that the folder itself is the top level of the zip.)
 3. Go to **Customize → Skills** → **+** → **Upload a skill** → choose the ZIP.
 4. Make sure the skill is switched **on**.
-
-### Claude Code
-```
-/plugin marketplace add jenchiers/brickscaler
-/plugin install brick-scale@brickscaler
-```
-Updates: `/plugin marketplace update brickscaler`.
 
 ### Cowork
 Customize → **Add marketplace from GitHub** → `jenchiers/brickscaler` → install **brick-scale**.
@@ -209,6 +231,7 @@ Export **one part per file** as OBJ (preferred) or STL. In Mecabricks-style expo
 
 ### 3. Ask Claude
 Examples:
+- `/brick-scale:brick-scale-5x 32073` (Claude Code)
 - *"Run brick-scale-5x on the open Fusion file."*
 - *"Scale part 32140 5×."*
 - *"Check Fusion, part 32073 – how would you print this?"*
@@ -217,6 +240,8 @@ Claude first lists everything it found (holes, slots, ribs…), then builds, ver
 
 ### 4. Print and give feedback
 Print with the settings from the report. For *derived* and *untested* parts Claude asks how it fitted – answer those questions, it's how the skill learns.
+
+Printed and it fits? Say *"32073 is done"* and Claude records it here with a [pull request](#contributing).
 
 ### Output
 | Where | What |
@@ -486,10 +511,25 @@ brickscaler/
 
 Anyone can contribute. The maintainer reviews and merges pull requests – everything else is self-service. The full checklist is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
+### The easy way: say "done" (Claude Code)
+A pull request is a proposed change: nothing in this repository changes until the maintainer merges it. With the skill installed and the GitHub CLI signed in, Claude prepares it for you:
+
+1. Print the part and try the fit.
+2. Say *"32073 is done"*. Claude asks how it fitted if you haven't said so.
+3. Claude compares the part with this repository:
+   - **new part** → adds `parts/<ID>.md` and the row in SKILL.md;
+   - **known part with a new result** → updates both and adds a line to the print history;
+   - **nothing new** → no pull request.
+4. Claude opens the pull request and gives you the link. If you can't push to this repository, it asks first and then uses a fork: the pull request is public, under your GitHub account.
+5. The maintainer reviews and merges it. Claude never merges.
+6. After the merge a new version is released. Update the plugin to get it.
+
+A failed print or a planned retry isn't "done"; failed attempts go into the print history once the part is. If only a test coupon fitted, it is recorded but the part doesn't become *tested*. Without GitHub access, Claude gives you the files to upload through the GitHub website.
+
 ### Report a print (no Git needed)
 Open a new issue → **Print report**. Paste the *PART RECORD* block the skill gave you, say how it fitted, add photos. Someone (or you, with Claude's help) turns it into a pull request.
 
-### Add or update a part (pull request)
+### Add or update a part by hand (pull request)
 1. Fork the repository, create a branch.
 2. Copy `parts/_template.md` to `parts/<ID>.md` (or edit the existing file) – Claude can fill it in from its part record.
 3. Add or update the row in **SKILL.md §4.2**.
@@ -505,9 +545,6 @@ Only with a test print that shows the change is better. Describe the test in the
 
 ### Never commit
 Meshes (OBJ/STL), STEP, 3MF, F3D or G-code files. The `.gitignore` blocks them – please don't force them in. Measurements, notes and photos only.
-
-### Ask Claude to do it for you
-With the skill installed, say *"32073 is done"* once the part is printed and fits. If Claude has GitHub access it prepares the branch, files and pull request (without push access it asks first, then uses a fork); otherwise it gives you the files to upload through the GitHub web interface. It never merges.
 
 [↑ back to contents](#contents)
 
@@ -529,7 +566,7 @@ Your only job is reviewing pull requests. Everything else is automated.
 
 **Repository settings (once)**
 - Settings → General: enable Issues; optionally Discussions.
-- Settings → Branches: protect `main` – require a pull request before merging.
+- Settings → Rules → Rulesets: protect `main` – require a pull request before merging. If you are the only one with write access, set **Required approvals** to **0**: GitHub doesn't let you approve your own pull requests, so with 1 you can't merge them. Set it back to 1 when you add someone with write access.
 - Settings → Actions → General → Workflow permissions: *Read and write* (needed to create releases).
 - Add topics: `agent-skills`, `claude`, `3d-printing`, `fusion360`, `bambu-studio`.
 
