@@ -250,13 +250,15 @@ Ask: *"Do you want a test coupon first?"* Make the smallest print that tests onl
 4. Settings actually used (layer height, orientation, supports, brim, bed temp) if different from the report.
 5. For coupons with variants: which notch number fits best?
 
+Close with: *"Say **done** when the part is printed and fits – I'll then record it in the repository with a pull request (§9.1)."*
+
 ### 8.4 Record the result (§9)
 
 ---
 
 ## 9. Learning loop – how the skill grows
 
-After feedback, write a **part record** in this exact format and show it to the user:
+After feedback, or when the user marks a part as **done**, write a **part record** in this exact format and show it to the user:
 ```
 PART RECORD <ID> – <name>
 class: <…>   status: <tested/derived/untested>   date: <YYYY-MM-DD>
@@ -268,8 +270,26 @@ changes: <fit or profile changes decided, with reason>
 ```
 Then:
 1. **Update this skill** – propose an update that adds/updates the row in §4.2 (and §6/§7 if a value or setting changed, with the reason in the Status column). Keep the tables; never delete history silently.
-2. **Shared repository** – if the user uses the shared GitHub repository of this skill, offer to turn the record into `parts/<ID>.md` (pull request) or a "Print report" issue.
+2. **Shared repository** – part marked done → pull request (§9.1). Not done yet → no pull request; offer a "Print report" issue if the result is useful to others.
 3. Change a locked value in §6/§7 only after a test print confirms it, and say which test.
+
+### 9.1 Part marked done → pull request
+Repository: `jenchiers/brickscaler`; skill folder in it: `plugins/brick-scale/skills/brick-scale-5x/`.
+
+**When:** the user says a part is done ("done", "it fits", "mark 32073 as done"). A failed print, a planned retry or a finished export is **not** done: keep the result for the print history and wait.
+
+1. **Result known?** If the fit, defects or settings used were not given, ask §8.3 first. Never invent a result.
+2. **Status.** `tested` only if the full part was printed and assembled. If only a coupon worked, keep the current status and record the coupon.
+3. **Compare with the latest `main`** (fresh clone, not the installed copy) and with open pull requests:
+   - no `parts/<ID>.md` → **new part**: create it from `parts/_template.md` and add the §4.2 row;
+   - file exists and the status, result or settings are new → update the file and row, and **add** a print-history line (include failed attempts; never remove old lines);
+   - nothing new → say so, no pull request;
+   - open pull request for this part → update that one if you can push to it; otherwise link it and ask.
+4. **Permission.** If the user's GitHub account can push to the repository, "done" is the go-ahead. Otherwise show the record and ask once before forking: the pull request is public, under their account.
+5. **Branch and files.** Branch `part-<ID>` (in a fork without push access). Change only `parts/<ID>.md`, the §4.2 row and the patch version in `plugins/brick-scale/.claude-plugin/plugin.json`. Fit or profile changes (§6/§7) go in a separate pull request with their test print. Edit the repository's files; never copy an installed SKILL.md over them (it may be renamed or outdated).
+6. **Check the diff:** no model files (OBJ/STL/STEP/3MF/F3D/G-code), no personal data (names, local paths), and a GitHub `noreply` address as commit email.
+7. **Open the pull request** with `.github/pull_request_template.md` filled in: what was printed, settings, result. Tick only what is true. Give the user the link. **Never merge it** – the maintainer reviews.
+8. **No GitHub access** (no `gh`, not signed in, no connector) → give the finished `parts/<ID>.md` and the §4.2 row, and say that no pull request was opened.
 
 ---
 

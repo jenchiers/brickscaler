@@ -379,7 +379,7 @@ There are thousands of parts; nobody will test them all. For a part that isn't i
    - a 40 mm segment for a new print orientation (e.g. lying axles).
    Test it against a part you already printed (e.g. a 60483 block) instead of printing a new partner.
 4. **Asks for feedback** – fit by hand, all angles and both ends, print defects, settings you changed, best notch.
-5. **Records it** as a *part record* and proposes an update to the skill – and, if you like, a print report for this repository.
+5. **Records it** as a *part record*. Say **"done"** when the part is printed and fits: with GitHub access, Claude opens a pull request that adds the part to this repository, or updates it if there is something new. Without push access it asks you first.
 
 [↑ back to contents](#contents)
 
@@ -507,7 +507,7 @@ Only with a test print that shows the change is better. Describe the test in the
 Meshes (OBJ/STL), STEP, 3MF, F3D or G-code files. The `.gitignore` blocks them – please don't force them in. Measurements, notes and photos only.
 
 ### Ask Claude to do it for you
-With the skill installed you can say: *"Turn this part record into a pull request for the brickscaler repository."* If Claude has GitHub access it prepares the branch, files and pull request; otherwise it gives you the files to upload through the GitHub web interface.
+With the skill installed, say *"32073 is done"* once the part is printed and fits. If Claude has GitHub access it prepares the branch, files and pull request (without push access it asks first, then uses a fork); otherwise it gives you the files to upload through the GitHub web interface. It never merges.
 
 [↑ back to contents](#contents)
 
