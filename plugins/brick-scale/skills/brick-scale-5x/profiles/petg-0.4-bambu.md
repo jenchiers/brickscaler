@@ -3,7 +3,7 @@ profile: petg-0.4-bambu
 material: PETG
 nozzle: 0.4
 printer: Bambu Lab (Bambu Studio)
-status: tested (base, F, M1); M2 in test
+status: tested (base, F, M1); M2 tested on coupons
 ---
 
 # PETG · 0.4 mm · Bambu Lab
@@ -13,8 +13,10 @@ This is the reference profile; SKILL.md §6–§7 mirror it.
 ## Fits (per side, relative to the exact 5× hole)
 | Feature | Target ×5 | Fit | Status |
 |---|---|---|---|
-| Axle arm half-width | 5.05 | −0.05 | tested |
-| Axle tip radius | 11.90 | +0.10 | tested |
+| Axle arm half-width – upright (M1) | 5.05 | −0.05 | tested |
+| Axle tip radius – upright (M1) | 11.90 | +0.10 | tested |
+| Axle arm half-width – lying (M2) | 4.975 | +0.025 | tested (32073 coupons) |
+| Axle tip radius – lying (M2) | 11.80 | +0.20 | tested (32073 coupons) |
 | Pin body radius | 11.80 | +0.20 | tested |
 | Collar radius | 15.30 | +0.20 | tested |
 | Collar rib peak | 12.20 | −0.20 | tested |
@@ -37,5 +39,6 @@ This is the reference profile; SKILL.md §6–§7 mirror it.
 ## M1 – male with collar
 0.16 mm layers (first 0.20) · upright, axle up, pin end down · solid (8–9 walls or 100 %) · tree supports under the collar only · never horizontal on a PLA interface.
 
-## M2 – plain axle (in test)
-0.16 mm · lying along Y, arms in an X (45°) · no supports · brim gap 0 or brim ears · bed 80 °C · elephant-foot compensation 0–0.05 · solid.
+## M2 – plain axle (tested on coupons)
+Needs the print adaptations of SKILL.md §5.4.1 (1.0 mm flats, lower two tips cut square).
+PETG dried 65 °C 8 h+ · 0.16 mm (first 0.20 at 20–30 mm/s) · lying along Y, arms in an X (45°) · 100 % · no supports · outer brim 8–10 mm, gap 0 · bed 80 °C · nozzle ~240 °C · fan off first 2–3 layers, then 40–50 %, overhang fan 80–90 % · outer walls 50–60 mm/s, slow down for overhangs · avoid crossing walls, Z-hop 0.4 · chamber heating off, door ajar · elephant-foot compensation 0–0.05.
