@@ -1,6 +1,6 @@
 ---
 name: brick-scale-5x
-description: Rebuild a LEGO®-compatible part mesh in Autodesk Fusion at exactly 500% as smooth true-curve solids with tested print fits, verify, export STEP and output print settings.
+description: Rebuild a LEGO®-compatible part mesh in Autodesk Fusion at exactly 500% as smooth true-curve solids with tested print fits and print-friendly adaptations (a 3D-print model project based on LEGO, not a replica), verify, export STEP and output print settings.
 ---
 
 # Brick part → 5× printable solid (Autodesk Fusion)
@@ -8,6 +8,8 @@ description: Rebuild a LEGO®-compatible part mesh in Autodesk Fusion at exactly
 Turns a brick-part mesh (OBJ/STL, e.g. a Mecabricks or Studio export) that the user has imported into an open Autodesk Fusion design into a smooth, printable solid at **exactly 5× scale**, with **tested fit corrections** on connection features, verifies it against the mesh, saves, exports a STEP, and ends with a **standard print-settings block**.
 
 Works through the Autodesk Fusion MCP connector (local Fusion MCP server). If no Fusion tools are available, see *Troubleshooting*.
+
+**Project goal – a big 3D-printed model based on LEGO®, not a big LEGO set.** The parts must fit each other and look right in the model. Where an exact copy of the brick geometry prints badly or fits badly, we change it: **we do what needs doing to make it print and fit** (§1 rule 7, §5.4.1). What never changes is listed in rule 7.
 
 ---
 
@@ -28,6 +30,11 @@ Works through the Autodesk Fusion MCP connector (local Fusion MCP server). If no
 4. **Female exact, male corrected – on every part.** Female features (pin holes, counterbores, axle/cross holes, sockets) stay exactly 5×. Only male connection features (pins, axles, collars, ribs, lips, studs…) get fit corrections (§6). A part with both kinds gets both treatments. This keeps every printed female part reusable when fits are retuned.
 5. **Save** the Fusion document after every change, without asking.
 6. Fusion API length unit is **cm** (mm × 0.1).
+7. **Print first – change the geometry where printing needs it.** This is a 3D-print project based on LEGO, not a replica.
+   - **Never changes:** the 5× scale and the 8 mm × 5 = 40 mm pitch, every female hole (exact), part lengths, and the outer shape you see once the model is assembled.
+   - **May change:** male fits (§6) and any shape change that is **hidden once assembled** (inside a hole, under a collar, on a face against the bed) – e.g. the flats and square-cut tips on lying axles (§5.4.1).
+   - **Visible changes** only when there is no hidden option, and only after asking.
+   - **Always report** every change from the brick geometry: in the inventory (§5.3), the final report (`Print adaptations` line, §5.8) and the part record (§9). A change must still be true geometry (rule 2) and verified (§5.5).
 
 ---
 
@@ -55,7 +62,9 @@ A part's class + registry status determine the confidence line in the final repo
 - A naive fillet edge filter caught arcs whose endpoints share x. Always filter by geometry type (Line3D vs Arc3D) **and** position.
 - `setSymmetricExtent(d, True)` means **total** length d (an axle came out ±7 instead of ±11.75).
 - Mesh files can be several open, overlapping shells (inside/outside tests fail) – check shells before using a volume test.
-- Print-side lessons are in §7.4.
+- Print-side lessons are in §7.5.
+- Overhang check: for a downward face with outward unit normal n (n.z < 0), the angle between the face and the bed is **acos(−n.z)**. ≥ 45° prints without support. (Once reported as 90 − acos(−n.z) – that formula is wrong.) When in doubt, use the slicer's overhang preview.
+- A fit that works upright does **not** carry over to a lying print: the lying 32073 axle needed arm half-width 4.975, not the upright-tested 5.05 (§6).
 
 ---
 
@@ -72,7 +81,7 @@ A part's class + registry status determine the confidence line in the final repo
 | 60483 | Liftarm thick 1×2, pin hole + axle hole | F | tested | Reference female block. Axle hole: arms 2.0, Ø4.8, corners r0.6, r0.4 round-over top+bottom; 2.0 slot from axle hole into a through-opening between the holes (walls ±2.7, corners r0.3); pin hole Ø4.8 + counterbores Ø6.2×0.76 both sides; 7.4×15.4×7.92. |
 | 43093 | Axle 1L with pin, friction ridges | M1 | tested | Axle 38.75 (×5) with rounded tip; collar Ø6.2×0.8; pin Ø4.8, bore Ø3.2, slot 1.0 with r0.5 end and flared mouth, snap lip, 4 ramp ribs at 45°, 3 collar ribs at 60/180/300°. Mesh = 12 open shells (no volume test). |
 | 32140 | Liftarm thick L 2×4 | F | derived | 1 axle hole (r0.3 round-over top only, bottom sharp) + 4 pin holes with counterbores; 1 through-opening + 3 blind openings with a 2.0 web at mid-height; r0.3 round-over on all outer top/bottom edges; inner L corner r0.3. Large footprint → warping risk (§7.2). |
-| 32073 | Axle 5 | M2 | untested (print orientation M2 in test) | Arms 2.0 / tips Ø4.8 in mesh (line-to-line), sharp inner corners; ends go from round tip to square arm end over the last 0.96 → lofted ends. 197 mm long at 5×. |
+| 32073 | Axle 5 | M2 | untested (lying fit confirmed on a 30 mm coupon; full axle not printed yet) | Arms 2.0 / tips Ø4.8 in mesh (line-to-line), sharp inner corners; ends go from round tip to square arm end over the last 0.96 → lofted ends. 197 mm long at 5×. Printed lying with print adaptations (§5.4.1): arm half-width 4.975, tip r 11.80, 1.0 mm flats, lower two tips cut square. |
 
 Add a row for every part processed (§9). If `parts/<ID>.md` exists, it holds the detailed record and print history.
 
@@ -109,6 +118,17 @@ One compact list to the user: each feature ×1 → ×5, plus class and which fit
 - Male features: read fit values from user parameters (§6), always targeting the final dimensions relative to the exact hole.
 - If a build goes wrong in a way that is hard to patch, delete the timeline back to the mesh and rebuild cleanly.
 
+#### 5.4.1 Print adaptations (rule 7)
+Build the part true to the mesh first, then apply the adaptations on a copy for the export (keep the clean body in the Fusion design). Tested so far:
+
+**M2 – lying axle** (32073; arms in an X, axis along Y):
+1. **Fits for lying axles** (§6): arm half-width **4.975**, tip radius **11.80**.
+2. **Square-cut the two lower arms** (the arms that point down after rotation) at e = √(RT² − w²) from the axis – where the tip rounding starts. Their rounded tips are flatter than 45° near the bed (drooping, layer shifts, rough lower legs). After the cut every downward face is ≥ 45°. e is also the furthest a square end can reach: its corners then sit on the tip circle, so it still fits the hole. Upper two arms keep their full rounded tips and do the radial centring.
+3. **Flats on the bed:** cut 1.0 mm off above the lowest edges (plane at z = −(e + w)/√2 + 1.0 after rotation). Gives two ~2 mm wide contact strips instead of two sharp edges (sharp edges came off the bed).
+4. Rotate as §5.7, then translate so the flats sit at z = 0.
+
+All of this sits inside the hole once assembled; only the flats show on exposed axle stretches. Verify arm half-width on all 4 arms, tip reach per arm, 1 lump, flat areas, and report it.
+
 ### 5.5 Verify (report the numbers)
 - **Female/unchanged geometry:** distance from every mesh vertex ×5 to the solid (`measureManager.measureMinimumDistance`). Pass: max < 0.05 mm (facet noise up to ~0.15 mm at small blends is acceptable – explain it).
 - **Volume test** (only if the mesh is one closed shell): ray-parity inside/outside on a grid (~1.7–1.9 mm) vs `pointContainment`; mismatches with a mesh neighbour within 0.8 mm that agrees are boundary noise. Pass: 0 real mismatches.
@@ -124,10 +144,10 @@ One compact list to the user: each feature ×1 → ×5, plus class and which fit
 - STEP of one body only works via a temporary document: `TemporaryBRepManager.copy(body)` → (rotate, below) → `documents.add(FusionDesignDocumentType)` → `DirectDesignType` → `rootComponent.bRepBodies.add(copy)` → `exportManager.createSTEPExportOptions(path, rootComponent)` → execute → `doc.close(False)` → reactivate source doc. (`createSTEPExportOptions(body)` and `TemporaryBRepManager.exportToFile('.step')` fail.)
 - Check: one `MANIFOLD_SOLID_BREP` per body, units `.MILLI.,.METRE.`.
 - **File name = part ID**: `~/Downloads/<ID>.step` (strip version suffixes like ` v3` from the document name). Existing file = re-export of the same part: overwrite and say so. Test coupons: `<ID> test.step`.
-- **Export orientation** (only rotation, never geometry or scale) so the slicer's *Seam = Back* puts the Z-seam in a non-contact zone (§7.3), and – for classes printed lying down – already in print orientation:
+- **Export orientation** (rotation; geometry changes only via §5.4.1, never scale) so the slicer's *Seam = Back* puts the Z-seam in a non-contact zone (§7.3), and – for classes printed lying down – already in print orientation:
   - F / F2: rotate about Z so the open arm of an axle hole (the arm running into a slot/opening) faces +Y; otherwise an inner corner of the cross hole.
   - M1: inner corner of the axle cross at +Y (arms at ±45°); keep collar ribs off +Y. If ribs and cross corners share angles, prioritise the cross and tell the user which loop to seam-paint.
-  - M2: lying, axis along **Y** (front–back), arms in an **X** (45°) so all downward faces are 45°; seam Back lands on the rear end face.
+  - M2: lying, axis along **Y** (front–back), arms in an **X** (45°), with the §5.4.1 adaptations (square lower tips + flats) – without them the rounded lower tips are flatter than 45° near the bed; seam Back lands on the rear end face.
   - Verify the rotation with a `pointContainment` probe and report it.
 
 ### 5.8 Final report – always this structure
@@ -137,6 +157,7 @@ File: ~/Downloads/<ID>.step (new/overwritten) – exported rotated <angle>, <zon
 Fusion document saved: <name>
 Geometry: max vertex deviation <x> mm · volume test <n> samples / <m> mismatches (or "n/a: open mesh") · curved faces: <types>
 Fits (male only): <feature>: <±value> per side (target <±value>) …
+Print adaptations: <every change from the brick geometry and why, or "none"> (§5.4.1)
 PRINT SETTINGS – profile <F / M1 / M2> (<setup>)
   Orientation   …
   Layer height  … (first layer …)
@@ -158,8 +179,10 @@ Setup: PETG, 0.4 mm nozzle, Bambu Lab printer, profiles §7. Per side; + = clear
 
 | Feature | Target (×5) | Fit | Status |
 |---|---|---|---|
-| Axle arm half-width | **5.05** (hole 5.00) | −0.05 | tested (stubs: 0 too loose, −0.10 very tight; −0.05 chosen because long axles through several holes and paint add friction) |
-| Axle tip radius | **11.90** (hole 12.00) | +0.10 | tested |
+| Axle arm half-width – upright (M1) | **5.05** (hole 5.00) | −0.05 | tested (stubs: 0 too loose, −0.10 very tight; −0.05 chosen because long axles through several holes and paint add friction) |
+| Axle tip radius – upright (M1) | **11.90** (hole 12.00) | +0.10 | tested |
+| Axle arm half-width – lying (M2) | **4.975** (hole 5.00) | +0.025 | tested on 32073 coupons, PETG dried: 5.05 had to be hammered in, 4.90 way too loose, 4.975 perfect by hand (5.025 and 5.00 in the same batch were tighter) |
+| Axle tip radius – lying (M2) | **11.80** (hole 12.00) | +0.20 | tested with the arm row above (upper tips only; lower tips cut square, §5.4.1) |
 | Pin body radius | **11.80** (hole 12.00) | +0.20 | tested (snug by hand) |
 | Collar radius | **15.30** (counterbore 15.50) | +0.20 | tested |
 | Collar friction rib peak | **12.20** | −0.20 | tested |
@@ -167,7 +190,8 @@ Setup: PETG, 0.4 mm nozzle, Bambu Lab printer, profiles §7. Per side; + = clear
 | Snap lip peak | **12.40** | −0.40 | tested (snaps into far counterbore) |
 
 - Store as user parameters in each design: `scale=5`, `fit_axle_arm=0.55 mm`, `fit_axle_tip=0.15 mm`, `fit_pin_body=-0.2 mm`, `fit_collar=-0.2 mm`, `int_collar_rib=0.2 mm`, `int_ramp_rib=0.3 mm`, `int_lip=0.4 mm`. (Axle values are relative to a 4.5 / 11.75 base: target = 4.5 + fit_axle_arm and 11.75 + fit_axle_tip.)
-- Keep the mesh's own shape for everything else on male parts (inner-corner fillets or sharp corners, tip shape, slot, ribs' positions and lengths).
+- Keep the mesh's own shape for everything else on male parts (inner-corner fillets or sharp corners, tip shape, slot, ribs' positions and lengths), except the print adaptations in §5.4.1.
+- Use the fit row for the print orientation – upright and lying axles need different values.
 - Lengths are never changed by fits.
 - Values are only valid with the §7 profiles. Another printer/material/nozzle = untested: offer a coupon (§8) before printing many parts.
 
@@ -208,15 +232,23 @@ Setup: PETG, 0.4 mm nozzle, Bambu Lab printer, profiles §7. Per side; + = clear
 | Horizontal printing | **don't**: a PLA support interface under PETG has zero adhesion (part lifted off); PETG supports or split-and-glue add too much post-processing |
 
 ### 7.4 Profile M2 – plain axles (no collar)
+Requires the §5.4.1 adaptations in the export (flats + square lower tips). Tested on 30 mm coupons of 32073 (PETG, 0.4, Bambu Lab X2D); full-length axle not printed yet.
+
 | Setting | Value | Status |
 |---|---|---|
-| Orientation | **lying, axis front–back (Y), arms in an X (45°)** as exported: no supports, both ends vertical, layers along the axle (strong in bending/torsion) | **untested – 40 mm coupon in test** |
-| Layer height | 0.16 mm | |
-| Walls/infill | solid | |
-| Supports | none (all downward faces 45°) | |
-| Bed adhesion | brim with **brim-object gap 0**, or brim ears at both ends; bed 80 °C; clean plate | |
-| Elephant-foot compensation | **0–0.05** (contact is two thin strips; 0.15 erases the first layer) | |
-| Check | layer-1 preview must show two continuous lines along the full length joined to the brim | |
+| Material | PETG **dried** (65 °C, 8 h+) – wet PETG left the lower arms rough even with good geometry | tested |
+| Orientation | **lying, axis front–back (Y), arms in an X (45°)** as exported: both ends vertical, layers along the axle (strong in bending/torsion) | tested (coupon) |
+| Layer height | 0.16 mm, first layer 0.20 mm at 20–30 mm/s | tested (coupon) |
+| Walls/infill | 100 % | tested (coupon) |
+| Supports | none needed with the §5.4.1 shape | tested (coupon) |
+| Bed adhesion | **outer brim 8–10 mm, brim-object gap 0**; bed 80 °C; clean plate | tested (coupon) |
+| Temperatures | nozzle ~240 °C; part fan off for the first 2–3 layers, then 40–50 %; overhang fan 80–90 % | tested (coupon) |
+| Speed | outer walls 50–60 mm/s, slow down for overhangs on | tested (coupon) |
+| Travel | avoid crossing walls; Z-hop ~0.4 mm | tested (coupon) |
+| Chamber | heating off, door slightly open (PETG) | tested (coupon) |
+| Seam | Back (lands on the rear end face) | tested (coupon) |
+| Elephant-foot compensation | **0–0.05** (contact is two thin strips; 0.15 erases the first layer) | recommended |
+| Check | layer-1 preview: two continuous strips along the full length, joined to the brim; overhang preview: nothing red on the lower arms | |
 | Why not upright | tall thin column wobbles, bottom tip would print tip-down, and an upright axle snaps at a layer line in bending | |
 
 ### 7.5 Print-side lessons
@@ -225,6 +257,9 @@ Setup: PETG, 0.4 mm nozzle, Bambu Lab printer, profiles §7. Per side; + = clear
 - Ridge ~5 mm from an axle end → that end printed tip-down.
 - Slot half snapped at a layer line → too much interference + hammering; fits in §6 + solid infill fixed it.
 - Corner lifting / layer-shift-like step, visible lines on the bottom → bed too cold / plate not clean / first layer too high (§7.1).
+- Lying axle came off the bed → it stood on two sharp edges; 1.0 mm flats + outer brim gap 0 fixed it (§5.4.1).
+- Lying axle: line ~3 mm up where the lower legs merge, drooping and layer shifts on the two lower legs only (upper legs fine), even after drying → rounded lower tips are flatter than 45° near the bed; square-cutting them fixed it (§5.4.1).
+- Lying axle too tight with the upright fit (5.05 had to be hammered in) → lying axles have their own fit row (§6).
 
 ---
 
@@ -238,7 +273,8 @@ Always say it plainly: **"This part has not been printed with this skill before.
 ### 8.2 Offer a test coupon – less waste
 Ask: *"Do you want a test coupon first?"* Make the smallest print that tests only the unknown:
 - **Female feature / new hole type:** a thin slice of the part (≈10 mm at 5×) containing the feature, cut with planes in Fusion (Split Body), exported as `<ID> test.step`.
-- **Male feature:** a stub = collar (or a thin base) + ~20 mm of the feature with the real tip; **3 variants on one plate** (e.g. fit 0 / −0.05 / −0.10), marked with 1/2/3 notches in the base.
+- **Male feature:** a stub = collar (or a thin base) + ~20 mm of the feature with the real tip; **3 variants on one plate** (e.g. fit 0 / −0.05 / −0.10), marked with 1/2/3 notches in the base. Once one variant is too tight and another too loose, test the gap in **0.025 mm steps**.
+- **Lying axle:** 30 mm pieces with the §5.4.1 shape, notches cut into an upper arm tip (hidden in the hole when pushed in fully – remove the brim first).
 - **New orientation (e.g. lying axles):** a short segment (one module, 40 mm at 5×) in the exact print orientation.
 - **Long or large parts:** test the coupon first, never the full part.
 - Test against an already printed reference female part (e.g. 60483) instead of printing a new mate.
@@ -265,6 +301,7 @@ class: <…>   status: <tested/derived/untested>   date: <YYYY-MM-DD>
 setup: <material, nozzle, printer, profile>
 geometry notes (×1): <features, anything unusual>
 fits used: <feature: value …>
+print adaptations: <changes from the brick geometry, or none>
 result: <fit description per connection, defects>
 changes: <fit or profile changes decided, with reason>
 ```
@@ -286,7 +323,7 @@ Repository: `jenchiers/brickscaler`; skill folder in it: `plugins/brick-scale/sk
    - nothing new → say so, no pull request;
    - open pull request for this part → update that one if you can push to it; otherwise link it and ask.
 4. **Permission.** If the user's GitHub account can push to the repository, "done" is the go-ahead. Otherwise show the record and ask once before forking: the pull request is public, under their account.
-5. **Branch and files.** Branch `part-<ID>` (in a fork without push access). Change only `parts/<ID>.md`, the §4.2 row and the patch version in `plugins/brick-scale/.claude-plugin/plugin.json`. Fit or profile changes (§6/§7) go in a separate pull request with their test print. Edit the repository's files; never copy an installed SKILL.md over them (it may be renamed or outdated).
+5. **Branch and files.** Branch `part-<ID>` (in a fork without push access). Change only `parts/<ID>.md`, the §4.2 row and the patch version in `plugins/brick-scale/.claude-plugin/plugin.json`. Fit, profile or print-adaptation changes (§5.4.1/§6/§7) normally go in a separate pull request with their test print; if the maintainer asks for one pull request, put both in it, bump the minor version and say so in the description. Edit the repository's files; never copy an installed SKILL.md over them (it may be renamed or outdated).
 6. **Check the diff:** no model files (OBJ/STL/STEP/3MF/F3D/G-code), no personal data (names, local paths), and a GitHub `noreply` address as commit email.
 7. **Open the pull request** with `.github/pull_request_template.md` filled in: what was printed, settings, result. Tick only what is true. Give the user the link. **Never merge it** – the maintainer reviews.
 8. **No GitHub access** (no `gh`, not signed in, no connector) → give the finished `parts/<ID>.md` and the §4.2 row, and say that no pull request was opened.
@@ -306,6 +343,9 @@ If `scripts/fusion_helpers.py` exists next to this file, reuse its functions (pa
 - Revolve around the Z axis: `comp.zConstructionAxis`; around another axis: a construction line in the sketch.
 - Delete back to the mesh: iterate the timeline from the end and `entity.deleteMe()` (index 0 = mesh base feature).
 - Rotation for export: `Matrix3D.setToRotation(angle, axisVector, origin)` + `TemporaryBRepManager.transform(body, matrix)`.
+- Print adaptations on a temporary copy: `TemporaryBRepManager.createBox(OrientedBoundingBox3D…)` + `booleanOperation(target, box, Difference/Intersection)` for cuts and flats; add the result to a temporary direct-design document for the export.
+- Scripts that open documents: wrap in `try/finally`, close only the documents the script opened (`doc.close(False)`) and reactivate the user's document – never close or save the user's other documents.
+- `face.evaluator.parametricRange()` returns a `BoundingBox2D` (use `.minPoint/.maxPoint`), not a tuple.
 
 ## 11. Troubleshooting
 - **Fusion tools missing / "server unavailable" / calls time out:** Fusion must run with *Preferences → General → API → Fusion MCP Server* enabled (local endpoint, default port 27182). A timeout usually means Fusion is hung or busy (dialogs, many open documents): save, restart Fusion, restart the Claude app. Test: an MCP `initialize` POST to `http://127.0.0.1:27182/mcp` must return JSON.

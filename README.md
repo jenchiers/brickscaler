@@ -4,6 +4,8 @@
 
 brickscaler is an [Agent Skill](https://agentskills.io) for Claude. Claude drives Autodesk Fusion for you: it measures a part mesh, rebuilds every feature as real CAD geometry at exactly 5× scale, applies print-tested fit corrections to pins and axles, checks the result against the original, exports a STEP file and tells you exactly how to print it.
 
+**It's a 3D-print project based on LEGO, not a LEGO replica:** scale, pitch, holes and lengths stay exact, but where the brick shape prints or fits badly, brickscaler changes it – hidden where possible, and always reported.
+
 > LEGO® is a trademark of the LEGO Group, which does not sponsor, authorize or endorse this project. See [Legal](#legal).
 
 ---
@@ -211,7 +213,7 @@ Create these presets once in Bambu Studio (or the equivalent in your slicer), so
 |---|---|---|
 | **5× female** | your PETG profile | layer 0.20, walls 4–5, bed 80 °C, seam **Back** |
 | **5× male** | your PETG profile | layer **0.16** (first layer 0.20), walls 8–9 or infill 100 %, part cooling 20–30 %, bed 80 °C, seam **Back**, tree supports (paint/enforce under collars only) |
-| **5× axle (lying)** | 5× male | supports **off**, brim with **brim-object gap 0** (or brim ears), elephant-foot compensation **0–0.05** |
+| **5× axle (lying)** | 5× male | dried PETG, supports **off**, outer brim 8–10 mm with **brim-object gap 0**, 100 % infill, fan off for the first 2–3 layers, elephant-foot compensation **0–0.05** (export already has flats and square lower tips) |
 
 In the arrange settings, switch **off "allow rotation"** – parts are exported pre-rotated for the seam. Full explanation in the [Printing guide](#printing-guide).
 
@@ -332,15 +334,17 @@ All values are per side, against the **exact** 5× hole. + = clearance, − = in
 
 | Connection | Target at 5× | Fit | Status |
 |---|---|---|---|
-| Axle arm (sides) | half-width 5.05 (hole 5.00) | −0.05 | tested |
-| Axle tip | radius 11.90 (hole 12.00) | +0.10 | tested |
+| Axle arm (sides), upright | half-width 5.05 (hole 5.00) | −0.05 | tested |
+| Axle tip, upright | radius 11.90 (hole 12.00) | +0.10 | tested |
+| Axle arm (sides), lying | half-width 4.975 (hole 5.00) | +0.025 | tested (coupons) |
+| Axle tip, lying | radius 11.80 (hole 12.00) | +0.20 | tested (coupons) |
 | Pin body | radius 11.80 (hole 12.00) | +0.20 | tested |
 | Collar | radius 15.30 (counterbore 15.50) | +0.20 | tested |
 | Collar friction ribs | peak radius 12.20 | −0.20 | tested |
 | Ramp ribs on the flexing slot | peak radius 12.30 | −0.30 | tested |
 | Snap lip | peak radius 12.40 | −0.40 | tested |
 
-How they were found: exact-mesh pins broke when forced in; +0.2 mm clearance on axles let them fall out; then three axle test stubs (0 / −0.05 / −0.10) – −0.05 was chosen because long axles through several holes and paint both add friction.
+How they were found: exact-mesh pins broke when forced in; +0.2 mm clearance on axles let them fall out; then three axle test stubs (0 / −0.05 / −0.10) – −0.05 was chosen because long axles through several holes and paint both add friction. Lying axles print differently and got their own test: 5.05 had to be hammered in, 4.90 was way too loose, 4.975 fits by hand.
 
 The values are stored as **user parameters** in every Fusion design (`fit_axle_arm`, `fit_pin_body`, …), so you can see exactly what was applied.
 
