@@ -375,7 +375,7 @@ Holes vertical as exported · 0.20 mm layers · 4–5 walls · no supports · br
 - 0.16 vs 0.20: equal layer heights on male and female parts make the ridges lock into each other and grind. 0.16 against 0.20 slides smoothly. Don't use 0.10 – 2:1 still locks.
 - Don't print these lying down: on a PLA support interface PETG doesn't stick at all, and PETG supports leave too much cleanup.
 
-### Profile M2 – plain axles (in test)
+### Profile M2 – plain axles (tested)
 **Lying, front-to-back, arms in an X** (as exported) · 0.16 mm · solid · no supports · brim with gap 0 or brim ears · elephant-foot compensation 0–0.05.
 - Why lying: a 200 mm upright axle wobbles, its bottom end would print tip-down, and an upright axle snaps at a layer line when it bends. Lying, the layers run along the axle.
 - Why the X: every downward face is 45°, so no supports, and all four arms come out the same.
