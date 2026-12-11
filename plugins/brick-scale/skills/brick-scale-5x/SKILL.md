@@ -81,7 +81,7 @@ A part's class + registry status determine the confidence line in the final repo
 | 60483 | Liftarm thick 1×2, pin hole + axle hole | F | tested | Reference female block. Axle hole: arms 2.0, Ø4.8, corners r0.6, r0.4 round-over top+bottom; 2.0 slot from axle hole into a through-opening between the holes (walls ±2.7, corners r0.3); pin hole Ø4.8 + counterbores Ø6.2×0.76 both sides; 7.4×15.4×7.92. |
 | 43093 | Axle 1L with pin, friction ridges | M1 | tested | Axle 38.75 (×5) with rounded tip; collar Ø6.2×0.8; pin Ø4.8, bore Ø3.2, slot 1.0 with r0.5 end and flared mouth, snap lip, 4 ramp ribs at 45°, 3 collar ribs at 60/180/300°. Mesh = 12 open shells (no volume test). |
 | 32140 | Liftarm thick L 2×4 | F | derived | 1 axle hole (r0.3 round-over top only, bottom sharp) + 4 pin holes with counterbores; 1 through-opening + 3 blind openings with a 2.0 web at mid-height; r0.3 round-over on all outer top/bottom edges; inner L corner r0.3. Large footprint → warping risk (§7.2). |
-| 32073 | Axle 5 | M2 | untested (lying fit confirmed on a 30 mm coupon; full axle not printed yet) | Arms 2.0 / tips Ø4.8 in mesh (line-to-line), sharp inner corners; ends go from round tip to square arm end over the last 0.96 → lofted ends. 197 mm long at 5×. Printed lying with print adaptations (§5.4.1): arm half-width 4.975, tip r 11.80, 1.0 mm flats, lower two tips cut square. |
+| 32073 | Axle 5 | M2 | tested (full 197 mm axle printed lying on X1C; fit from X2D coupons) | Arms 2.0 / tips Ø4.8 in mesh (line-to-line), sharp inner corners; ends go from round tip to square arm end over the last 0.96 → lofted ends. 197 mm long at 5×. Printed lying with print adaptations (§5.4.1): arm half-width 4.975, tip r 11.80, 1.0 mm flats, lower two tips cut square. |
 
 Add a row for every part processed (§9). If `parts/<ID>.md` exists, it holds the detailed record and print history.
 
@@ -232,21 +232,21 @@ Setup: PETG, 0.4 mm nozzle, Bambu Lab printer, profiles §7. Per side; + = clear
 | Horizontal printing | **don't**: a PLA support interface under PETG has zero adhesion (part lifted off); PETG supports or split-and-glue add too much post-processing |
 
 ### 7.4 Profile M2 – plain axles (no collar)
-Requires the §5.4.1 adaptations in the export (flats + square lower tips). Tested on 30 mm coupons of 32073 (PETG, 0.4, Bambu Lab X2D); full-length axle not printed yet.
+Requires the §5.4.1 adaptations in the export (flats + square lower tips). Tested on 30 mm coupons of 32073 (PETG, 0.4, Bambu Lab X2D) and the full 197 mm axle (Bambu Lab X1C).
 
 | Setting | Value | Status |
 |---|---|---|
 | Material | PETG **dried** (65 °C, 8 h+) – wet PETG left the lower arms rough even with good geometry | tested |
-| Orientation | **lying, axis front–back (Y), arms in an X (45°)** as exported: both ends vertical, layers along the axle (strong in bending/torsion) | tested (coupon) |
-| Layer height | 0.16 mm, first layer 0.20 mm at 20–30 mm/s | tested (coupon) |
-| Walls/infill | 100 % | tested (coupon) |
-| Supports | none needed with the §5.4.1 shape | tested (coupon) |
-| Bed adhesion | **outer brim 8–10 mm, brim-object gap 0**; bed 80 °C; clean plate | tested (coupon) |
-| Temperatures | nozzle ~240 °C; part fan off for the first 2–3 layers, then 40–50 %; overhang fan 80–90 % | tested (coupon) |
-| Speed | outer walls 50–60 mm/s, slow down for overhangs on | tested (coupon) |
-| Travel | avoid crossing walls; Z-hop ~0.4 mm | tested (coupon) |
-| Chamber | heating off, door slightly open (PETG) | tested (coupon) |
-| Seam | Back (lands on the rear end face) | tested (coupon) |
+| Orientation | **lying, axis front–back (Y), arms in an X (45°)** as exported: both ends vertical, layers along the axle (strong in bending/torsion) | tested |
+| Layer height | 0.16 mm, first layer 0.20 mm at 20–30 mm/s | tested |
+| Walls/infill | 100 % | tested |
+| Supports | none needed with the §5.4.1 shape | tested |
+| Bed adhesion | **outer brim 8–10 mm, brim-object gap 0**; bed 80 °C; clean plate | tested |
+| Temperatures | nozzle ~240 °C; part fan off for the first 2–3 layers, then 40–50 %; overhang fan 80–90 % | tested |
+| Speed | outer walls 50–60 mm/s, slow down for overhangs on | tested |
+| Travel | avoid crossing walls; Z-hop ~0.4 mm | tested |
+| Chamber | heating off, door slightly open (PETG) | tested |
+| Seam | Back (lands on the rear end face) | tested |
 | Elephant-foot compensation | **0–0.05** (contact is two thin strips; 0.15 erases the first layer) | recommended |
 | Check | layer-1 preview: two continuous strips along the full length, joined to the brim; overhang preview: nothing red on the lower arms | |
 | Why not upright | tall thin column wobbles, bottom tip would print tip-down, and an upright axle snaps at a layer line in bending | |

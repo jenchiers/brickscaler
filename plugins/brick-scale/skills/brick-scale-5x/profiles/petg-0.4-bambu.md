@@ -3,7 +3,7 @@ profile: petg-0.4-bambu
 material: PETG
 nozzle: 0.4
 printer: Bambu Lab (Bambu Studio)
-status: tested (base, F, M1); M2 tested on coupons
+status: tested (base, F, M1); M2 tested (32073, X2D + X1C)
 ---
 
 # PETG · 0.4 mm · Bambu Lab
@@ -39,6 +39,6 @@ This is the reference profile; SKILL.md §6–§7 mirror it.
 ## M1 – male with collar
 0.16 mm layers (first 0.20) · upright, axle up, pin end down · solid (8–9 walls or 100 %) · tree supports under the collar only · never horizontal on a PLA interface.
 
-## M2 – plain axle (tested on coupons)
+## M2 – plain axle (tested)
 Needs the print adaptations of SKILL.md §5.4.1 (1.0 mm flats, lower two tips cut square).
 PETG dried 65 °C 8 h+ · 0.16 mm (first 0.20 at 20–30 mm/s) · lying along Y, arms in an X (45°) · 100 % · no supports · outer brim 8–10 mm, gap 0 · bed 80 °C · nozzle ~240 °C · fan off first 2–3 layers, then 40–50 %, overhang fan 80–90 % · outer walls 50–60 mm/s, slow down for overhangs · avoid crossing walls, Z-hop 0.4 · chamber heating off, door ajar · elephant-foot compensation 0–0.05.
