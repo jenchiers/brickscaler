@@ -210,6 +210,7 @@ Setup: PETG, 0.4 mm nozzle, Bambu Lab printer, profiles §7. Per side; + = clear
 | First layer | 0.20 mm, bed levelling on at print start; if lines still visible: Z-offset −0.02 or first-layer flow +5 % | recommended |
 | Seam | **Back** – parts are exported pre-rotated; turn **rotation off** in auto-arrange; check the seam in the preview | tested (seam on a contact face made one insertion angle tight) |
 | Assembly | by hand; if it needs force, the fit or the print is wrong – never hammer | tested (a forced pin broke) |
+| No pauses | **a pause at any layer ruins the part's strength there**: the layer cools, the next one barely bonds, and the part snaps cleanly at that layer. Avoid anything that makes the printer wait mid-print (filament swaps that can stall, runout, manual pause). Check the print log or time estimate for a pause; if there was one, don't trust the part – reprint | tested (18651: two prints that paused at a support-filament swap – once for hours, once shorter per the log – snapped by hand at that layer; the next print, without a pause and with a filled bore top, was very strong) |
 
 ### 7.2 Profile F – female parts
 | Setting | Value |
@@ -227,7 +228,7 @@ Setup: PETG, 0.4 mm nozzle, Bambu Lab printer, profiles §7. Per side; + = clear
 | Orientation | **upright, axle UP, pin end on the plate** – never axle tip-down (the rounded tip becomes an overhang and leaves a ridge that jams) |
 | Layer height | **0.16 mm** (first layer 0.20). Deliberately ≠ 0.20 of female parts: equal pitch makes ridges nest and grind; 4:5 slides smoothly. Never 0.10 (2:1 still nests) |
 | Walls/infill | solid: 8–9 walls or 100 % (no thin shell at the slot root) |
-| Supports | tree supports **only under the collar** |
+| Supports | tree supports **only under the collar**. With a separate support filament: support **base in the part filament (PETG)**, support filament **only for the interface** – fewer swaps, so fewer chances to stall (§7.1 No pauses; recommended, not yet tested) |
 | Elephant-foot compensation | default |
 | Horizontal printing | **don't**: a PLA support interface under PETG has zero adhesion (part lifted off); PETG supports or split-and-glue add too much post-processing |
 
@@ -260,6 +261,7 @@ Requires the §5.4.1 adaptations in the export (flats + square lower tips). Test
 - Lying axle came off the bed → it stood on two sharp edges; 1.0 mm flats + outer brim gap 0 fixed it (§5.4.1).
 - Lying axle: line ~3 mm up where the lower legs merge, drooping and layer shifts on the two lower legs only (upper legs fine), even after drying → rounded lower tips are flatter than 45° near the bed; square-cutting them fixed it (§5.4.1).
 - Lying axle too tight with the upright fit (5.05 had to be hammered in) → lying axles have their own fit row (§6).
+- Part snapped cleanly at one layer, very easily, while the rest is strong → the printer paused at that layer (e.g. stuck on a filament swap); the cold layer barely bonded. Look for the pause in the log and reprint (§7.1 No pauses).
 
 ---
 

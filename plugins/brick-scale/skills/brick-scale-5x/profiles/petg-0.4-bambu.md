@@ -32,12 +32,13 @@ This is the reference profile; SKILL.md §6–§7 mirror it.
 | Plate | soap + water; smooth PEI → glue stick; textured PEI → none | recommended |
 | First layer | 0.20 mm, bed levelling on | recommended |
 | Seam | Back, auto-arrange rotation off | tested |
+| No pauses | a pause at a layer (stalled filament swap, runout, manual pause) leaves a weak layer that snaps cleanly – check the log, reprint if it paused | tested (18651) |
 
 ## F – female
 0.20 mm layers · holes vertical · 4–5 walls · no supports · brim ears on parts > ~100 mm or with corners · elephant-foot compensation default (0.15).
 
 ## M1 – male with collar
-0.16 mm layers (first 0.20) · upright, axle up, pin end down · solid (8–9 walls or 100 %) · tree supports under the collar only · never horizontal on a PLA interface.
+0.16 mm layers (first 0.20) · upright, axle up, pin end down · solid (8–9 walls or 100 %) · tree supports under the collar only (support base in PETG, support filament only for the interface) · never horizontal on a PLA interface.
 
 ## M2 – plain axle (tested)
 Needs the print adaptations of SKILL.md §5.4.1 (1.0 mm flats, lower two tips cut square).
