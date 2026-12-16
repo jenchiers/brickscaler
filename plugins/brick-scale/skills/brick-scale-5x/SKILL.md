@@ -82,6 +82,7 @@ A part's class + registry status determine the confidence line in the final repo
 | 43093 | Axle 1L with pin, friction ridges | M1 | tested | Axle 38.75 (×5) with rounded tip; collar Ø6.2×0.8; pin Ø4.8, bore Ø3.2, slot 1.0 with r0.5 end and flared mouth, snap lip, 4 ramp ribs at 45°, 3 collar ribs at 60/180/300°. Mesh = 12 open shells (no volume test). |
 | 32140 | Liftarm thick L 2×4 | F | derived | 1 axle hole (r0.3 round-over top only, bottom sharp) + 4 pin holes with counterbores; 1 through-opening + 3 blind openings with a 2.0 web at mid-height; r0.3 round-over on all outer top/bottom edges; inner L corner r0.3. Large footprint → warping risk (§7.2). |
 | 32073 | Axle 5 | M2 | tested (full 197 mm axle printed lying on X1C; fit from X2D coupons) | Arms 2.0 / tips Ø4.8 in mesh (line-to-line), sharp inner corners; ends go from round tip to square arm end over the last 0.96 → lofted ends. 197 mm long at 5×. Printed lying with print adaptations (§5.4.1): arm half-width 4.975, tip r 11.80, 1.0 mm flats, lower two tips cut square. |
+| 18651 | Axle 2L with pin, friction ridges | M1 | tested | Like 43093 with a 2L axle (square-end lofted tip as 32073); ribs full height. Fits 0.05 looser than §6 (pin 11.75, collar 15.25, ribs 12.15/12.25, lip 12.35) and axle arm 5.04 / tip 11.85. **Bore top filled** (45° cone, solid from the collar to z −12 ×5): the long axle snapped the thin tube under the collar. |
 
 Add a row for every part processed (§9). If `parts/<ID>.md` exists, it holds the detailed record and print history.
 
